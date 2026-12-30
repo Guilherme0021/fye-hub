@@ -1,0 +1,18 @@
+{
+  "disableAllHooks": true,
+  "allowManagedPermissionRulesOnly": false,
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": ["Read(//casa/**)", "Edit(//casa/**)", "Write(//casa/**)", "Read(//run/**)", "Read(//proc/**)", "WebFetch", "WebSearch"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "enableWeakerNestedSandbox": true,
+    "filesystem": {"denyRead": ["/casa/.claude", "/casa/.claude.json", "/run/gw"], "allowWrite": ["/tmp/npm"], "denyWrite": ["/casa"]},
+    "credentials": {"files": [{"path": "/casa/.claude/.credentials.json", "mode": "deny"}]},
+    "network": {"allowedDomains": ["registry.npmjs.org"], "strictAllowlist": true}
+  }
+}

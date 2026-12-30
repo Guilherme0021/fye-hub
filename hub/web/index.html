@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#060806"><meta name="robots" content="noindex">
+<title>FYE HUB</title>
+<link rel="icon" href="/fyehub/web/icone.svg">
+<link rel="preload" href="/fyehub/web/fontes/noto-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fyehub/web/hub.css?v=5">
+<link rel="stylesheet" href="/fyehub/web/centro.css?v=3">
+<link rel="stylesheet" href="/fyehub/web/agency.css">
+<link rel="stylesheet" href="/fyehub/web/studio.css">
+<link rel="stylesheet" href="/fyehub/web/bridge.css">
+<link rel="stylesheet" href="/fyehub/web/radar.css">
+<link rel="stylesheet" href="/fyehub/web/fluxo.css?v=4">
+<link rel="stylesheet" href="/fyehub/web/workspace.css?v=4">
+</head>
+<body>
+<noscript>Ative o JavaScript para usar o FYE HUB.</noscript>
+<section id="login" hidden>
+  <img class="robo" src="/fyehub/web/robo.webp" width="320" height="252" alt="FYE HUB">
+  <p class="sub">Seu ambiente completo de automação, desenvolvimento e gestão.</p>
+  <form id="fLogin">
+    <label>Usuário<input name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64"></label>
+    <label>Senha<input name="senha" type="password" autocomplete="current-password" required maxlength="200"></label>
+    <button class="pri">Acessar FYE HUB</button><p class="erro" role="alert"></p>
+  </form>
+</section>
+<div id="app" hidden>
+  <header id="topo">
+    <button id="abre" class="ic" aria-label="Abrir conversas"><i data-i="menu"></i></button>
+    <a class="marca" href="#chat" data-ir="chat" data-nova="1" aria-label="FYE HUB, nova conversa"><img src="/fyehub/web/mascote.webp" width="80" height="78" alt=""><span><b>FYE <em>HUB</em></b><small>WORKSPACE 4.0</small></span></a>
+      <button id="sP" title="Escolher projeto" aria-haspopup="menu" aria-expanded="false"><i data-i="pasta"></i><b></b><em>Selecionado</em><i data-i="baixo"></i></button>
+    <select id="sM" title="Modo operacional" aria-label="Modo operacional"></select>
+    <button id="wAtivas" title="IAs conectadas e em execução"></button>
+    <nav id="nav" aria-label="Principal">
+      <button data-ir="chat"><i data-i="chat"></i><span>Chat</span></button>
+      <button data-ir="projetos"><i data-i="pasta"></i><span>Projetos</span></button>
+      <button data-ir="agentes"><i data-i="camadas"></i><span>Agentes</span></button>
+      <button data-ir="historico"><i data-i="hora"></i><span>Histórico</span></button>
+      <button data-ir="config"><i data-i="engrena"></i><span>Configurações</span></button>
+    </nav>
+    <span id="rede" role="status"><i class="bola"></i><span>Conectando</span></span>
+    <button id="amplia" class="qd" aria-label="Ampliar área central" aria-pressed="false"><i data-i="amplia"></i></button>
+    <button class="ic" id="wSino" aria-label="Notificações" title="Notificações"><i data-i="sino"></i><span hidden></span></button>
+    <button id="conta" aria-haspopup="menu" aria-expanded="false" aria-label="Minha conta"><span class="foto"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="20" r="8.6"/><path d="M9.5 41a16.8 12.4 0 0 1 33 0 25 25 0 0 1-33 0z"/></svg></span><i data-i="baixo"></i></button>
+    <button id="ativ" class="ic" aria-label="Abrir terminal e agentes"><i data-i="term"></i></button>
+  </header>
+  <aside id="menu" aria-label="Conversas">
+    <button class="pri nova" data-ir="chat" data-nova="1"><i data-i="mais"></i>Nova conversa</button>
+    <label class="busca"><i data-i="lupa"></i><input id="busca" type="search" placeholder="Buscar conversas..." aria-label="Buscar conversas" autocomplete="off"></label>
+    <div class="wAtalhos">
+      <button data-ir="projetos"><i data-i="pasta"></i>Projetos</button>
+      <button data-ir="historico"><i data-i="hora"></i>Histórico</button>
+    </div>
+    <div class="wLista"><h2 class="rot">Conversas recentes</h2><button id="wFav" title="Favoritos" aria-label="Mostrar apenas favoritos" aria-pressed="false"><i data-i="estrela"></i></button></div>
+    <div id="convs"></div>
+    <section class="uso" aria-label="Uso do Workspace"><i data-i="disco"></i><div><b>Uso do Workspace</b><small id="usoT">Calculando…</small><div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span></span></div></div></section>
+    <button class="fc" data-ir="centro"><i data-i="grade"></i><span>FYE CENTER</span><em id="fcN" hidden></em><i data-i="direita" class="seta"></i></button>
+    <button class="fc" data-ir="agency"><i data-i="camadas"></i><span>AI Agency</span></button>
+    <button id="sair"><i data-i="sair"></i>Sair</button>
+  </aside>
+  <main id="centro">
+    <div id="tela" tabindex="-1" hidden></div>
+    <section id="chat">
+      <section id="orquestra" aria-label="Orquestrador FYE"></section>
+      <div id="fluxo"><div class="col"></div></div>
+      <form id="fCmd">
+        <div class="sel" id="sel" hidden><label id="lIA">IA responsável<select id="sA"></select></label><label id="lCol" hidden>Outra IA (opcional)<select id="sB"></select></label><label id="lPap" hidden>Orientações de especialidade<input id="pap" maxlength="1000" placeholder="Ex.: divida por arquivos sem sobreposição"></label></div>
+        <p id="porq" role="status"></p><div class="chips" id="chips"></div>
+        <div class="comp"><button type="button" id="bAnx" aria-label="Enviar arquivos"><i data-i="clipe"></i></button><input type="file" id="fAnx" multiple hidden>
+          <div class="cx"><textarea id="cmd" rows="1" maxlength="20000" aria-label="Mensagem" placeholder="Peça ao FYE para planejar ou executar..."></textarea><button type="button" id="bMic" aria-label="Ditar pedido" aria-pressed="false"><i data-i="mic"></i></button><button class="pri" id="bEnv" aria-label="Enviar"><i data-i="envia"></i></button></div></div>
+      </form>
+    </section>
+  </main>
+
+    <section class="cartao" id="term">
+      <div role="separator" aria-orientation="horizontal" tabindex="0" id="wArrasta" aria-label="Altura do terminal"></div>
+      <header><button class="qd" id="tMin" aria-label="Minimizar terminal" aria-expanded="true" title="Minimizar ou abrir"><i data-i="prompt"></i></button><h2>Terminal</h2>
+        <input id="wBuscaTerm" type="search" aria-label="Buscar no terminal" placeholder="Buscar">
+        <button id="wPausa" class="qd" aria-label="Pausar visualização" title="Pausar visualização" aria-pressed="false"><i data-i="pausa"></i></button>
+        <button id="wRolar" class="qd" aria-pressed="true" title="Rolagem automática" aria-label="Rolagem automática"><i data-i="baixo"></i></button><button class="qd" id="tAmp" aria-label="Expandir terminal" title="Expandir"><i data-i="amplia"></i></button><span class="vivo" id="vivo"><i class="bola"></i><span>Ao vivo</span></span></header>
+      <div id="wAbasTerm" aria-label="Filtrar registros"></div>
+      <div class="tela"><div id="tl" role="log" aria-label="Comandos e saídas dos agentes" tabindex="0"></div><button id="tCop" aria-label="Copiar terminal" title="Copiar"><i data-i="copia"></i></button></div>
+      <form id="wConsole" hidden><label for="wCmd">›</label><input id="wCmd" autocomplete="off" maxlength="16" aria-label="Consultar tarefa" placeholder="ajuda · status · arquivos · testes · checkpoint · diff"><button>Consultar</button></form>
+    </section>
+  <aside id="lado" aria-label="Atividade e projeto">
+    <div id="wTitulo"><h2>Atividade</h2><button class="qd" id="wFecha" aria-label="Voltar ao chat"><i data-i="xis"></i></button></div>
+    <div id="wAbas" aria-label="Monitoramento">
+      <button data-w="ias" aria-pressed="true">IAs</button><button data-w="ordens" aria-pressed="false">Ordens</button>
+      <button data-w="uso" aria-pressed="false">Tokens</button><button data-w="estado" aria-pressed="false">Servidor</button>
+    </div>
+    <div id="wPainel"></div>
+    <section class="cartao" id="con">
+      <header><i data-i="robo"></i><div><h2>Conexões</h2></div><button id="ajuda" aria-label="Como conectar"><i data-i="ajuda"></i></button></header>
+      <div class="ias" role="radiogroup" aria-label="Agente">
+        <button role="radio" data-ia="openai"><i data-i="openai"></i><b>Codex</b></button><button role="radio" data-ia="anthropic"><i data-i="claude"></i><b>Claude</b></button><button role="radio" data-ia="google"><i data-i="gemini"></i><b>Gemini</b></button>
+      </div>
+      <ol class="passos"><li>Escolha o agente (ex: Codex).</li><li>Clique em Conectar.</li><li>Pronto! O agente estará disponível no chat.</li></ol>
+      <button class="pri" id="bCon"><i data-i="elo"></i>Conectar IA</button>
+    </section>
+    <section class="cartao" id="pat">
+      <header><i data-i="pasta"></i><h2>Projeto Ativo</h2></header>
+      <div class="dois"><button id="pAbre"><i data-i="pasta"></i>Prévia</button><button id="pNovo"><i data-i="mais"></i>Novo projeto</button></div>
+    </section>
+  </aside>
+  <div role="separator" aria-orientation="vertical" tabindex="0" id="wLargura" aria-label="Largura da atividade"></div>
+  <div id="veu"></div>
+</div>
+<div id="ctx" role="menu" hidden></div>
+<div id="aviso" role="status"></div>
+<dialog id="dlg"></dialog><dialog id="conf"></dialog>
+<script src="/fyehub/web/fye.js?v=1" defer></script>
+<script src="/fyehub/web/centro.js?v=3" defer></script>
+<script src="/fyehub/web/agency-art.js" defer></script>
+<script src="/fyehub/web/markdown.js" defer></script>
+<script src="/fyehub/web/bridge.js" defer></script>
+<script src="/fyehub/web/studio.js" defer></script>
+<script src="/fyehub/web/agency.js" defer></script>
+<script src="/fyehub/web/radar.js" defer></script>
+<script src="/fyehub/web/fluxo.js?v=4" defer></script>
+<script src="/fyehub/web/workspace.js?v=4" defer></script>
+<script src="/fyehub/web/hub.js?v=12" defer></script>
+</body>
+</html>

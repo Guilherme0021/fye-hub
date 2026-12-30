@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "FYE Browser Bridge by IVC DIGITAL",
+  "version": "1.0.1",
+  "minimum_chrome_version": "120",
+  "description": "Preenche um prompt preparado no HUB após sua confirmação. Não envia o formulário.",
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_popup": "popup.html", "default_title": "FYE Browser Bridge"},
+  "content_scripts": [{
+    "matches": ["https://send.investimentocerto.online/fyehub/*"],
+    "js": ["hub.js"],
+    "run_at": "document_start"
+  }]
+}

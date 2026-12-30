@@ -1,0 +1,62 @@
+#agency .ivcStudio{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:#030706;container-type:inline-size}
+#agency .ivcStudio.mini{inset:auto 14px 14px auto;background:none;display:block;container-type:normal}
+.stTop{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--edge);background:#07110d}
+.stBusy{margin-left:auto;color:#00ffaa;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stBody{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.stBody>*{flex-shrink:0}
+.ivcStudio h2{margin:0;font-size:18px;line-height:1.3}
+.ivcStudio p{margin:6px 0}
+.ivcStudio label{display:block;color:#a9c2b6;font-size:12px}
+#agency .ivcStudio :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;margin-top:4px;font-size:14px;color:#f5fff9}
+#agency .ivcStudio textarea{resize:vertical}
+#agency .ivcStudio fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.stHome{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.stCard{border:1px solid var(--edge);border-radius:16px;background:#07110d;padding:18px}
+form.stCard{display:flex;flex-direction:column;gap:12px}
+.stBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stBar h2{flex:1;min-width:160px}.stCenter{justify-content:center}
+.stGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+#agency .ivcStudio [aria-pressed=true],#agency nav [aria-current=true]{border-color:#00ff88;background:#0f2a1d}
+.ivcStudio .stCheck{display:flex;align-items:center;gap:7px}.stCheck input{accent-color:#00ff88}
+.stItem{display:flex;gap:8px;margin-top:8px}
+#agency .stItem button:first-child{flex:1;text-align:left;white-space:normal}
+.stItem strong{display:block;letter-spacing:0;white-space:normal}.stItem span{color:#829e91;font-size:12px}
+.stTools{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px}.stTools .on::before{content:"● ";color:#00ff88}.stTools .off::before{content:"● ";color:#ffb020}
+.stHero{text-align:center;padding:22px;border:1px solid #00c96b66;border-radius:18px;background:radial-gradient(ellipse at top,#0f3a25,#07110d 70%)}
+.stHero h2{font-size:clamp(18px,3cqw,26px);margin:4px 0 12px}
+.stHero dl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:0 0 12px}.stHero dt{color:#829e91;font-size:11px}.stHero dd{margin:0;font-weight:700}
+.ivcStudio progress{display:block;width:min(520px,100%);height:7px;margin:0 auto 14px;accent-color:#00ff88}
+#agency .stBig{font-size:16px;padding:12px 24px}
+.stFinal{height:min(58vh,620px);aspect-ratio:9/16;max-width:100%;border-radius:12px;background:#000;margin-bottom:12px}
+.stGallery{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}.stGallery img{height:300px;max-width:100%;object-fit:contain;border-radius:10px}
+.stAgents{list-style:none;padding:0;margin:0 0 12px}.stAgents em{color:#829e91;font-style:normal}.stAgents .success{color:#00ff88}.stAgents .error{color:#ff5252}
+.stBoard{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start;scroll-margin:10px}
+.stBoard nav{display:flex;flex-direction:column;gap:6px;max-height:720px;overflow:auto;scrollbar-width:thin}
+#agency .stBoard nav button{display:flex;gap:9px;align-items:center;text-align:left;white-space:normal;flex-shrink:0}
+.stBoard nav :is(img,i),.stPerson>:is(img,i){width:34px;height:52px;border-radius:6px;object-fit:cover;background:#0f2a1d;display:grid;place-items:center;font-style:normal;color:#00c96b;flex-shrink:0}
+.stBoard nav span{min-width:0;font-size:12px;overflow-wrap:anywhere}.stBoard nav strong{display:block}.stBoard nav em{display:block;font-style:normal;color:#829e91}.stBoard nav .ok{color:#00ff88}
+.stEditor{border:1px solid var(--edge);border-radius:16px;background:#07110d;padding:16px;min-width:0}
+.stColumns{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr);gap:18px;margin-top:14px}
+.stColumns>*{min-width:0}
+.stScreen{aspect-ratio:9/16;max-height:440px;margin:auto;border:1px solid var(--edge);border-radius:12px;background:#030706;display:grid;place-items:center;overflow:hidden;color:#829e91;text-align:center}
+.stScreen>*{max-width:100%;max-height:100%;padding:0 12px;overflow:hidden}.stScreen :is(video,img){width:100%;height:100%;object-fit:contain;padding:0}
+#agency .stWide{width:100%;white-space:normal;margin-bottom:8px;border-color:#00c96b}
+.stAsset{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--edge)}.stAsset b{flex:1;font-size:12px;min-width:60px}.stAsset audio{width:100%;height:34px}
+.ivcStudio a{color:#00ff88}.ivcStudio .stLink{border:1px solid var(--edge);border-radius:9px;padding:7px 10px;text-decoration:none;background:#0b1712}.ivcStudio .stLink.go{background:#00ff88;color:#030706}
+.stFeedback{color:#829e91;font-size:12px;min-height:1.4em}
+.stWarn{color:#ffb020}
+.stPerson{display:flex;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--edge)}.stPerson .stGrid{flex:1}
+.ivcStudio summary{cursor:pointer;font-weight:700}
+:is(.stDoc,.sheet) table{border-collapse:collapse;display:block;overflow:auto;white-space:normal}:is(.stDoc,.sheet) :is(td,th){border:1px solid var(--edge);padding:6px 9px;text-align:left}
+.stDoc :is(img,video){max-width:100%}
+.stPlayer{position:absolute;inset:0;z-index:2;background:#030706f2;display:grid;place-items:center;text-align:center}.stPlayer video{height:70vh;aspect-ratio:9/16;max-width:92vw;background:#000;display:block;margin:8px auto}
+@container(max-width:760px){
+ .stHome,.stBoard,.stColumns{grid-template-columns:minmax(0,1fr)}
+ .stBoard nav{flex-direction:row;overflow:auto}.stBoard nav button{width:150px}
+ .stBody{padding:10px}.stPerson{flex-wrap:wrap}.stPerson .stGrid{flex-basis:70%}
+}
+.stName{font-weight:700;color:#a9c2b6}
+.stPlayer>.stCard{width:min(560px,92vw);max-height:80%;overflow:auto;text-align:left}
+.stHero .stBar+.stBar{margin-top:8px}
+.stStyles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
+#agency .stStyles button{text-align:left;white-space:normal;padding:9px 11px}.stStyles strong{display:block}.stStyles span{display:block;color:#829e91;font-size:12px;line-height:1.35}
+#agency .ivcStudio .stStyle{display:flex;align-items:center;gap:7px}#agency .ivcStudio .stStyle select{width:auto;margin:0}
